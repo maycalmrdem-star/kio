@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peeky · Protection bot for Discord</title>
+<meta name="description" content="Peeky watches your Discord server 24/7: member tracking, raid and nuke protection, image scanning and message logs.">
+<meta property="og:title" content="Peeky · Your Discord server just got eyes">
+<meta property="og:description" content="Member tracking, raid protection, image scanning and message logs for Discord.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  :root{ --ink:#1d1d1f; --ink2:#6e6e73; --ink3:#86868b; --hair:#e5e5ea; --mist:#f5f5f7; --blue:#0071e3; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img.i{display:inline-block;width:1em;height:1em;vertical-align:-.14em}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+  nav .wrap{display:flex;align-items:center;height:60px;gap:28px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+  .mini{width:30px;height:30px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px var(--hair),0 2px 6px rgba(0,0,0,.06);position:relative;flex:none}
+  .mini img{position:absolute;left:19%;top:29%;width:62%}
+  .links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--ink2)}
+  .links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:14px 26px;font-size:17px;font-weight:600;transition:transform .2s,background .2s;white-space:nowrap}
+  .btn:hover{background:#000;transform:translateY(-1px)}
+  .btn img{width:22px;height:22px}
+  .btn.sm{padding:8px 16px;font-size:14px}
+  .btn.ghost{background:var(--mist);color:var(--ink)}
+  .btn.ghost:hover{background:#ebebf0}
+
+  /* type */
+  .eyebrow{font-size:17px;font-weight:600;color:var(--ink3);margin-bottom:16px}
+  h1{font-family:"Inter Tight";font-weight:800;font-size:clamp(48px,8vw,96px);line-height:1.02;letter-spacing:-.04em}
+  h2{font-size:clamp(38px,5.4vw,64px);line-height:1.05;letter-spacing:-.035em}
+  .g{color:var(--ink3)}
+  .lead{font-size:clamp(19px,2.2vw,24px);line-height:1.5;color:var(--ink2);max-width:640px}
+  .lead b{color:var(--ink);font-weight:600}
+  .serif{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.02em}
+  .mono{font-family:"JetBrains Mono";font-weight:800;letter-spacing:-.05em}
+  .dm{font-family:"DM Serif Display";font-weight:400;letter-spacing:-.02em}
+  .tight{font-family:"Inter Tight";font-weight:800}
+
+  section{padding:120px 0}
+  .center{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+  /* hero */
+  .hero{padding:110px 0 90px;position:relative;overflow:hidden}
+  .halo{position:absolute;z-index:-1;width:720px;height:720px;left:50%;top:40px;transform:translateX(-50%);filter:blur(110px);opacity:.28;pointer-events:none}
+  .icon{width:clamp(150px,20vw,210px);aspect-ratio:1;border-radius:27%;background:#fff;position:relative;margin:0 auto 40px;
+        box-shadow:0 0 0 1px var(--hair),0 30px 60px rgba(0,0,0,.12),0 8px 18px rgba(0,0,0,.06);animation:float 6s ease-in-out infinite}
+  .icon img{position:absolute;left:19%;top:29%;width:62%}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+  .hero .lead{margin:24px auto 0;text-align:center}
+  .cta-row{display:flex;gap:12px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+  .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:56px}
+  .chip{display:inline-flex;align-items:center;gap:10px;background:var(--mist);border-radius:99px;padding:10px 20px 10px 14px;font-size:16px;font-weight:600}
+  .chip img{width:26px;height:26px}
+
+  /* cards */
+  .card{background:var(--mist);border-radius:28px;padding:8px 0;text-align:left;width:100%}
+  .card.glass{background:rgba(255,255,255,.66);backdrop-filter:blur(24px) saturate(1.4);border:1px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04)}
+  .head{display:flex;align-items:center;gap:10px;padding:16px 26px 6px;font-size:13px;font-weight:700;color:var(--ink3);letter-spacing:.05em;text-transform:uppercase}
+  .row{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:16px 26px;position:relative}
+  .row + .row::before{content:"";position:absolute;top:0;left:26px;right:26px;height:1px;background:rgba(0,0,0,.07)}
+  .ic{width:48px;height:48px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center}
+  .ic img{width:28px;height:28px}
+  .av{width:48px;height:48px;border-radius:50%;background:#d2d2d7;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+  .t{font-size:17px;font-weight:600}
+  .d{font-size:14px;color:var(--ink3);margin-top:2px}
+  .r{font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap}
+  .r.dark{background:var(--ink);color:#fff;border-radius:99px;padding:6px 12px;font-size:13px}
+
+  /* feature rows */
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding:90px 0;border-top:1px solid var(--hair)}
+  .feat:first-of-type{border-top:0}
+  .feat.flip .txt{order:2}
+  .feat .emoji{width:84px;height:84px;margin-bottom:22px;filter:drop-shadow(0 16px 22px rgba(0,0,0,.12))}
+  .feat .lead{margin-top:18px}
+  .feat ul{list-style:none;margin-top:24px;display:grid;gap:10px;font-size:17px;color:var(--ink2)}
+  .feat li::before{content:"✓";font-weight:800;color:var(--ink);margin-right:10px}
+  .ui{position:relative}
+  .ui .halo2{position:absolute;inset:-60px;z-index:-1;filter:blur(90px);opacity:.25}
+
+  .deal{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .deal > div{background:var(--mist);border-radius:24px;padding:22px 26px;flex:1;min-width:200px}
+  .deal .k{font-size:13px;font-weight:700;color:var(--ink3);letter-spacing:.05em;text-transform:uppercase}
+  .deal .v{font-family:"Inter Tight";font-weight:800;font-size:30px;white-space:nowrap;letter-spacing:-.04em;margin-top:4px}
+  .deal .arrow{flex:none;min-width:0;background:none;padding:0;font-size:28px;color:var(--ink3)}
+  .deal .dark{background:var(--ink);color:#fff}.deal .dark .k{color:#a1a1a6}
+  .log{margin-top:16px}
+
+  .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pic{background:var(--mist);border-radius:24px;padding:12px}
+  .ph{aspect-ratio:4/3;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(160deg,#d9d9de,#b8b8bf)}
+  .ph.bl::after{content:"";position:absolute;inset:0;backdrop-filter:blur(14px);background:rgba(255,255,255,.25)}
+  .ph .scan{position:absolute;left:0;right:0;height:2px;background:var(--ink);opacity:.5;animation:scan 2.6s ease-in-out infinite}
+  @keyframes scan{0%,100%{top:10%}50%{top:88%}}
+  .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:8px 16px;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+  .tag img{width:22px;height:22px}
+  .cap{font-size:14px;color:var(--ink3);margin:10px 4px 2px}.cap b{color:var(--ink)}
+
+  .bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin:8px 26px 12px}
+  .bars i{flex:1;border-radius:5px;background:#d2d2d7;display:block;transform-origin:bottom;transform:scaleY(.05);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+  .bars i.top{background:var(--ink)}
+  .in .bars i{transform:scaleY(1)}
+
+  /* layers */
+  .layers{background:var(--mist)}
+  .stage{position:relative;width:100%;max-width:620px;height:600px;margin:30px auto 0;perspective:2400px}
+  .stack{position:absolute;left:50%;top:190px;width:400px;height:400px;margin-left:-200px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-40deg)}
+  .layer{position:absolute;inset:0;border-radius:40px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1.5px var(--hair),0 30px 60px rgba(0,0,0,.08);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  .layer .lt{position:absolute;left:30px;bottom:26px;display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:700;background:var(--mist);border-radius:14px;padding:8px 14px}
+  .layer .lt img{width:30px;height:30px}
+  .layer .gx{position:absolute;left:30px;right:30px;top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .layer .gx i{display:block;height:64px;border-radius:14px;background:var(--mist)}
+  .layer.top{background:var(--ink)}
+  .layer.top .lt{background:rgba(255,255,255,.12);color:#fff}
+  .layer.top .gx i{background:rgba(255,255,255,.1)}
+  .in .l1{transform:translateZ(100px)}.in .l2{transform:translateZ(200px)}.in .l3{transform:translateZ(300px)}
+
+  /* commands */
+  .cmds{max-width:760px;margin:44px auto 0}
+  .cmd{font-family:"JetBrains Mono";font-weight:700;font-size:18px}
+  .input{margin-top:14px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--hair);padding:18px 24px;font-size:18px;text-align:left;display:flex;align-items:center}
+  .caret{display:inline-block;width:2px;height:22px;background:var(--blue);margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* final */
+  .final{padding:140px 0 120px}
+  footer{border-top:1px solid var(--hair);padding:30px 0 40px;font-size:13px;color:var(--ink3)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.icon,.scan,.caret{animation:none}}
+
+  @media (max-width:860px){
+    .links{display:none}
+    nav .btn.sm{margin-left:auto}
+    section{padding:80px 0}
+    .feat{grid-template-columns:1fr;gap:40px;padding:64px 0}
+    .feat.flip .txt{order:0}
+    .stage{height:400px}
+    .stack{width:220px;height:220px;margin-left:-110px;top:150px}
+    .deal .arrow{display:none}
+    .layer .lt{font-size:14px!important;padding:6px 10px}.layer .lt img{width:22px;height:22px}
+    .layer{border-radius:28px}.layer .lt{font-size:16px;left:20px;bottom:18px}.layer .gx{left:20px;right:20px;top:20px}.layer .gx i{height:44px}
+    .in .l1{transform:translateZ(60px)}.in .l2{transform:translateZ(120px)}.in .l3{transform:translateZ(180px)}
+    .row{grid-template-columns:40px 1fr auto;padding:14px 18px;gap:12px}
+    .ic,.av{width:40px;height:40px}
+    .r.dark{font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand"><span class="mini"><img src="/assets/face-dark.png" alt=""></span>Peeky</a>
+    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#commands">Commands</a></div>
+    <a class="btn sm invite" href="#">Add to Discord</a>
+  </div>
+</nav>
+
+<header class="hero center">
+  <img class="halo" src="/assets/emoji/1f440.png" alt="">
+  <div class="wrap center">
+    <div class="eyebrow rv">Protection bot for Discord</div>
+    <div class="icon rv"><img src="/assets/face-dark.png" alt="Peeky logo"></div>
+    <h1 class="rv">Your Discord server<br>just got eyes.</h1>
+    <p class="lead rv">Peeky watches who joins, who talks and what gets posted, <b>and stops raids before you wake up.</b></p>
+    <div class="cta-row rv">
+      <a class="btn invite" href="#"><img src="/assets/emoji/1f916.png" alt="">Add to Discord</a>
+      <a class="btn ghost" href="#features">See what it does</a>
+    </div>
+    <div class="chips rv">
+      <span class="chip"><img src="/assets/emoji/1f465.png" alt="">Members</span>
+      <span class="chip"><img src="/assets/emoji/1f6e1-fe0f.png" alt="">Raids</span>
+      <span class="chip"><img src="/assets/emoji/1f4f8.png" alt="">Images</span>
+      <span class="chip"><img src="/assets/emoji/1f4ac.png" alt="">Messages</span>
+    </div>
+  </div>
+</header>
+
+<section style="padding-top:60px">
+  <div class="wrap center">
+    <div class="eyebrow rv">The mistake</div>
+    <h2 class="serif rv" style="font-size:clamp(48px,7vw,88px);line-height:1">Most server owners<br>trust every new member.</h2>
+    <p class="lead rv" style="margin-top:22px;text-align:center">A raid floods your server with fake accounts in seconds. <b>By the time you wake up, it's over.</b></p>
+    <div class="card rv" style="max-width:720px;margin-top:44px">
+      <div class="head"># general</div>
+      <div class="row"><div class="av">X</div><div><div class="t">x7_free_n1tro</div><div class="d">@everyone FREE NITRO → disc0rd-gift.ru</div></div><span class="r">03:12</span></div>
+      <div class="row"><div class="av">K</div><div><div class="t">kx_raid_91</div><div class="d">@everyone @everyone @everyone</div></div><span class="r">03:12</span></div>
+      <div class="row"><div class="av">Z</div><div><div class="t">zz8271</div><div class="d">join now discord.gg/xxxx</div></div><span class="r">03:12</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:40px">
+  <div class="wrap">
+
+    <div class="feat rv">
+      <div class="txt">
+        <img class="emoji" src="/assets/emoji/1f465.png" alt="">
+        <div class="eyebrow">01 · Member tracking</div>
+        <h2 class="mono">It knows who walks in.</h2>
+        <p class="lead">Every join, every leave, every fake account. Peeky checks each new member the moment they arrive.</p>
+        <ul><li>Account age check</li><li>Alt account detection</li><li>Auto quarantine for risky joins</li></ul>
+      </div>
+      <div class="ui">
+        <div class="card">
+          <div class="head"><span class="mini" style="width:24px;height:24px;border-radius:7px"><img src="/assets/face-dark.png" alt=""></span># member-logs</div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/1f44b.png" alt=""></div><div><div class="t">nora.dev joined</div><div class="d">Account age: 3 years</div></div><span class="r">Trusted ✓</span></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/26a0-fe0f.png" alt=""></div><div><div class="t">x7_free_n1tro joined</div><div class="d">Account age: 2 hours</div></div><span class="r dark">Quarantined</span></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/1f6ab.png" alt=""></div><div><div class="t">n0ra_dev2 joined</div><div class="d">Alt of a banned user</div></div><span class="r dark">Kicked</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat flip rv">
+      <div class="txt">
+        <img class="emoji" src="/assets/emoji/1f6e1-fe0f.png" alt="">
+        <div class="eyebrow">02 · Protection tracking</div>
+        <h2 style="font-family:Fraunces;font-weight:800">Raids and nukes, stopped on their own.</h2>
+        <p class="lead">Peeky spots the attack and locks the server <b>before anyone has to react.</b></p>
+        <ul><li>Anti-raid lockdown</li><li>Anti-nuke: mass deletes and bans</li><li>Spam and mass-mention filter</li></ul>
+      </div>
+      <div class="ui">
+        <img class="halo2" src="/assets/emoji/1f6e1-fe0f.png" alt="" style="width:100%;height:100%;object-fit:contain">
+        <div class="deal">
+          <div><div class="k">Detected</div><div class="v">48 joins / 10s</div></div>
+          <div class="arrow">→</div>
+          <div class="dark"><div class="k">Action</div><div class="v">Locked <img class="i" src="/assets/emoji/1f512.png" alt=""></div></div>
+        </div>
+        <div class="card log">
+          <div class="row"><div class="ic"><img src="/assets/emoji/1f6a8.png" alt=""></div><div><div class="t">Raid stopped</div><div class="d">47 accounts removed</div></div><span class="r">03:12</span></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/1f6a7.png" alt=""></div><div><div class="t">Nuke attempt blocked</div><div class="d">Channel deletes paused</div></div><span class="r">03:13</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat rv">
+      <div class="txt">
+        <img class="emoji" src="/assets/emoji/1f4f8.png" alt="">
+        <div class="eyebrow">03 · Image tracking</div>
+        <h2 style="font-family:Manrope;font-weight:800">Every image is scanned first.</h2>
+        <p class="lead">NSFW, gore and scam links are removed <b>before anyone sees them.</b></p>
+        <ul><li>NSFW and gore filter</li><li>Scam QR codes and links</li><li>Every removal logged</li></ul>
+      </div>
+      <div class="ui">
+        <div class="pics">
+          <div class="pic"><div class="ph bl"><span class="tag"><img src="/assets/emoji/1f6ab.png" alt="">Blocked</span></div><div class="cap"><b>mika</b> in #memes · NSFW</div></div>
+          <div class="pic"><div class="ph" style="background:linear-gradient(160deg,#ececf0,#d2d2d7)"><div class="scan"></div><span class="tag"><img src="/assets/emoji/1f50d.png" alt="">Scanning</span></div><div class="cap"><b>lina</b> in #memes</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat flip rv">
+      <div class="txt">
+        <img class="emoji" src="/assets/emoji/1f4ac.png" alt="">
+        <div class="eyebrow">04 · Message tracking</div>
+        <h2 style="font-family:Sora;font-weight:700;letter-spacing:-.05em">It sees who's talking. <span class="g">And what they deleted.</span></h2>
+        <p class="lead">See activity across your server and keep a copy of every edited or deleted message.</p>
+        <ul><li>Live activity per channel</li><li>Deleted and edited message logs</li><li>Top talkers</li></ul>
+      </div>
+      <div class="ui">
+        <img class="halo2" src="/assets/emoji/1f4ac.png" alt="" style="width:100%;height:100%;object-fit:contain">
+        <div class="card glass">
+          <div class="head">Activity today</div>
+          <div class="bars"><i style="height:24%"></i><i style="height:36%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:80%"></i><i class="top" style="height:100%"></i><i style="height:84%"></i><i style="height:62%"></i></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/1f5d1-fe0f.png" alt=""></div><div><div class="t">Deleted by kx_user</div><div class="d">"send me your password" · saved</div></div><span class="r">#general</span></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/270f-fe0f.png" alt=""></div><div><div class="t">Edited by sam</div><div class="d">Original kept in logs</div></div><span class="r">#chat</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="how" class="layers">
+  <div class="wrap center">
+    <div class="eyebrow rv">How it works</div>
+    <h2 class="dm rv" style="font-size:clamp(44px,6.4vw,80px)">Four layers.<br>Zero blind spots.</h2>
+    <div class="stage rv">
+      <div class="stack">
+        <div class="layer l0"><div class="gx"><i></i><i></i><i></i></div><span class="lt"><img src="/assets/emoji/1f4ac.png" alt="">Messages</span></div>
+        <div class="layer l1"><div class="gx"><i></i><i></i><i></i></div><span class="lt"><img src="/assets/emoji/1f4f8.png" alt="">Images</span></div>
+        <div class="layer l2"><div class="gx"><i></i><i></i><i></i></div><span class="lt"><img src="/assets/emoji/1f465.png" alt="">Members</span></div>
+        <div class="layer l3 top"><div class="gx"><i></i><i></i><i></i></div><span class="lt"><img src="/assets/emoji/1f6e1-fe0f.png" alt="">Protection</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="commands">
+  <div class="wrap center">
+    <img src="/assets/emoji/26a1.png" alt="" class="rv" style="width:84px;height:84px;margin-bottom:22px">
+    <div class="eyebrow rv">Full control</div>
+    <h2 class="serif rv" style="font-size:clamp(48px,7vw,88px);line-height:1">Everything is one slash away.</h2>
+    <div class="cmds rv" style="width:100%">
+      <div class="card">
+        <div class="row"><div class="ic"><img src="/assets/emoji/1f512.png" alt=""></div><div><div class="cmd">/lockdown</div><div class="d">Lock every channel at once</div></div><span class="r">Peeky</span></div>
+        <div class="row"><div class="ic"><img src="/assets/emoji/1f50d.png" alt=""></div><div><div class="cmd">/whois @user</div><div class="d">Account age and history</div></div><span class="r">Peeky</span></div>
+        <div class="row"><div class="ic"><img src="/assets/emoji/1f4ca.png" alt=""></div><div><div class="cmd">/logs</div><div class="d">Members, messages, images</div></div><span class="r">Peeky</span></div>
+        <div class="row"><div class="ic"><img src="/assets/emoji/2705.png" alt=""></div><div><div class="cmd">/trust @user</div><div class="d">Whitelist someone you know</div></div><span class="r">Peeky</span></div>
+      </div>
+      <div class="input"><span class="cmd" id="typed"></span><span class="caret"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="final center" style="background:var(--mist)">
+  <div class="wrap center">
+    <div class="icon rv"><img src="/assets/face-dark.png" alt=""></div>
+    <h1 class="rv" style="font-size:clamp(44px,7vw,84px)">Add Peeky<br>to your server.</h1>
+    <p class="lead rv" style="margin-top:20px;text-align:center">Go to sleep. <b>It's watching.</b></p>
+    <div class="cta-row rv"><a class="btn invite" href="#"><img src="/assets/emoji/1f916.png" alt="">Add to Discord</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Peeky. Not affiliated with Discord.</span><span>Made by <a href="https://instagram.com/riyad__31mh" style="color:var(--ink)">@riyad__31mh</a></span></div>
+</footer>
+
+<script>
+  // Put the bot's Discord invite link here:
+  const INVITE_URL = '#';
+  document.querySelectorAll('.invite').forEach(a => { a.href = INVITE_URL; if (INVITE_URL !== '#') a.target = '_blank'; });
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // typing in the command box
+  const words = ['/lockdown', '/whois @x7_free_n1tro', '/logs', '/trust @nora.dev'];
+  const typed = document.getElementById('typed'); let w = 0, c = 0, del = false;
+  (function tick(){
+    const s = words[w]; typed.textContent = s.slice(0, c);
+    if (!del && c < s.length) c++; else if (!del) { del = true; return setTimeout(tick, 1400); }
+    else if (c > 0) c--; else { del = false; w = (w + 1) % words.length; }
+    setTimeout(tick, del ? 40 : 90);
+  })();
+</script>
+</body>
+</html>
