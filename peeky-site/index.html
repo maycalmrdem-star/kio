@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peeky · Protection bot for Discord</title>
-<meta name="description" content="Peeky watches your Discord server 24/7: member tracking, raid and nuke protection, image scanning and message logs.">
+<meta name="description" content="Peeky watches your Discord server 24/7: anti-raid and anti-nuke, alt-account kicks, Lona AI moderation in Arabic, Darija, French and English, NSFW image detection and full logs.">
 <meta property="og:title" content="Peeky · Your Discord server just got eyes">
 <meta property="og:description" content="Member tracking, raid protection, image scanning and message logs for Discord.">
 <meta property="og:image" content="/assets/og.png">
@@ -132,6 +132,14 @@
   .caret{display:inline-block;width:2px;height:22px;background:var(--blue);margin-left:2px;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .sv{font-family:"Inter Tight";font-weight:800;font-size:clamp(40px,5vw,60px);letter-spacing:-.045em}
+  .sk{font-size:15px;color:var(--ink3);margin-top:6px}
+  .more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;width:100%;text-align:left}
+  .more > div{background:var(--mist);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:6px}
+  .more img{width:44px;height:44px;margin-bottom:10px}
+  .more b{font-size:19px}.more span{font-size:15px;color:var(--ink2);line-height:1.45}
+
   /* final */
   .final{padding:140px 0 120px}
   footer{border-top:1px solid var(--hair);padding:30px 0 40px;font-size:13px;color:var(--ink3)}
@@ -143,6 +151,8 @@
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.icon,.scan,.caret{animation:none}}
 
   @media (max-width:860px){
+    .stats{grid-template-columns:1fr 1fr;row-gap:36px}
+    .more{grid-template-columns:1fr 1fr}
     .links{display:none}
     nav .btn.sm{margin-left:auto}
     section{padding:80px 0}
@@ -165,7 +175,7 @@
 <nav>
   <div class="wrap">
     <a href="#" class="brand"><span class="mini"><img src="/assets/face-dark.png" alt=""></span>Peeky</a>
-    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#commands">Commands</a></div>
+    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#commands">Commands</a><a href="#more">More</a></div>
     <a class="btn sm invite" href="#">Add to Discord</a>
   </div>
 </nav>
@@ -176,7 +186,7 @@
     <div class="eyebrow rv">Protection bot for Discord</div>
     <div class="icon rv"><img src="/assets/face-dark.png" alt="Peeky logo"></div>
     <h1 class="rv">Your Discord server<br>just got eyes.</h1>
-    <p class="lead rv">Peeky watches who joins, who talks and what gets posted, <b>and stops raids before you wake up.</b></p>
+    <p class="lead rv">Peeky watches who joins, what gets said and what gets posted, in Arabic, Darija, French and English, <b>and locks your server the moment a raid starts.</b></p>
     <div class="cta-row rv">
       <a class="btn invite" href="#"><img src="/assets/emoji/1f916.png" alt="">Add to Discord</a>
       <a class="btn ghost" href="#features">See what it does</a>
@@ -213,13 +223,13 @@
         <div class="eyebrow">01 · Member tracking</div>
         <h2 class="mono">It knows who walks in.</h2>
         <p class="lead">Every join, every leave, every fake account. Peeky checks each new member the moment they arrive.</p>
-        <ul><li>Account age check</li><li>Alt account detection</li><li>Auto quarantine for risky joins</li></ul>
+        <ul><li>Accounts younger than 7 days are flagged</li><li>Alt accounts kicked automatically</li><li>Clean join and leave logs</li><li>Voice verification with your staff</li></ul>
       </div>
       <div class="ui">
         <div class="card">
           <div class="head"><span class="mini" style="width:24px;height:24px;border-radius:7px"><img src="/assets/face-dark.png" alt=""></span># member-logs</div>
           <div class="row"><div class="ic"><img src="/assets/emoji/1f44b.png" alt=""></div><div><div class="t">nora.dev joined</div><div class="d">Account age: 3 years</div></div><span class="r">Trusted ✓</span></div>
-          <div class="row"><div class="ic"><img src="/assets/emoji/26a0-fe0f.png" alt=""></div><div><div class="t">x7_free_n1tro joined</div><div class="d">Account age: 2 hours</div></div><span class="r dark">Quarantined</span></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/26a0-fe0f.png" alt=""></div><div><div class="t">x7_free_n1tro joined</div><div class="d">Account age: 2 days</div></div><span class="r dark">Quarantined</span></div>
           <div class="row"><div class="ic"><img src="/assets/emoji/1f6ab.png" alt=""></div><div><div class="t">n0ra_dev2 joined</div><div class="d">Alt of a banned user</div></div><span class="r dark">Kicked</span></div>
         </div>
       </div>
@@ -231,17 +241,17 @@
         <div class="eyebrow">02 · Protection tracking</div>
         <h2 style="font-family:Fraunces;font-weight:800">Raids and nukes, stopped on their own.</h2>
         <p class="lead">Peeky spots the attack and locks the server <b>before anyone has to react.</b></p>
-        <ul><li>Anti-raid lockdown</li><li>Anti-nuke: mass deletes and bans</li><li>Spam and mass-mention filter</li></ul>
+        <ul><li>Anti-raid burst lockdown</li><li>Anti-nuke: mass channel and role deletes</li><li>IP-grabber links contained</li><li>Live #security-monitor channel</li></ul>
       </div>
       <div class="ui">
         <img class="halo2" src="/assets/emoji/1f6e1-fe0f.png" alt="" style="width:100%;height:100%;object-fit:contain">
         <div class="deal">
-          <div><div class="k">Detected</div><div class="v">48 joins / 10s</div></div>
+          <div><div class="k">Detected</div><div class="v">5 joins / 20s</div></div>
           <div class="arrow">→</div>
           <div class="dark"><div class="k">Action</div><div class="v">Locked <img class="i" src="/assets/emoji/1f512.png" alt=""></div></div>
         </div>
         <div class="card log">
-          <div class="row"><div class="ic"><img src="/assets/emoji/1f6a8.png" alt=""></div><div><div class="t">Raid stopped</div><div class="d">47 accounts removed</div></div><span class="r">03:12</span></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/1f6a8.png" alt=""></div><div><div class="t">Raid detected</div><div class="d">Server locked, new joins paused</div></div><span class="r">03:12</span></div>
           <div class="row"><div class="ic"><img src="/assets/emoji/1f6a7.png" alt=""></div><div><div class="t">Nuke attempt blocked</div><div class="d">Channel deletes paused</div></div><span class="r">03:13</span></div>
         </div>
       </div>
@@ -252,8 +262,8 @@
         <img class="emoji" src="/assets/emoji/1f4f8.png" alt="">
         <div class="eyebrow">03 · Image tracking</div>
         <h2 style="font-family:Manrope;font-weight:800">Every image is scanned first.</h2>
-        <p class="lead">NSFW, gore and scam links are removed <b>before anyone sees them.</b></p>
-        <ul><li>NSFW and gore filter</li><li>Scam QR codes and links</li><li>Every removal logged</li></ul>
+        <p class="lead">Lona AI Vision checks every picture and removes NSFW and hentai <b>before anyone sees it.</b></p>
+        <ul><li>Lona AI Vision for NSFW and hentai</li><li>Removed instantly, evidence saved</li><li>Moderators confirm or undo in one tap</li></ul>
       </div>
       <div class="ui">
         <div class="pics">
@@ -267,21 +277,33 @@
       <div class="txt">
         <img class="emoji" src="/assets/emoji/1f4ac.png" alt="">
         <div class="eyebrow">04 · Message tracking</div>
-        <h2 style="font-family:Sora;font-weight:700;letter-spacing:-.05em">It sees who's talking. <span class="g">And what they deleted.</span></h2>
-        <p class="lead">See activity across your server and keep a copy of every edited or deleted message.</p>
-        <ul><li>Live activity per channel</li><li>Deleted and edited message logs</li><li>Top talkers</li></ul>
+        <h2 style="font-family:Sora;font-weight:700;letter-spacing:-.05em">It understands every dialect. <span class="g">Even the tricks.</span></h2>
+        <p class="lead">Lona, Peeky's self-learning AI guard, reads Arabic, Algerian Darija, Arabizi, French and English, and <b>catches insults hidden with dots, spaces or emojis.</b></p>
+        <ul><li>330,000+ word forms understood</li><li>Learns from your moderators' feedback</li><li>Warnings expire after 30 days</li><li>Every case has proof and a dispute button</li></ul>
       </div>
       <div class="ui">
         <img class="halo2" src="/assets/emoji/1f4ac.png" alt="" style="width:100%;height:100%;object-fit:contain">
         <div class="card glass">
-          <div class="head">Activity today</div>
+          <div class="head">Lona AI guard · today</div>
           <div class="bars"><i style="height:24%"></i><i style="height:36%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:80%"></i><i class="top" style="height:100%"></i><i style="height:84%"></i><i style="height:62%"></i></div>
-          <div class="row"><div class="ic"><img src="/assets/emoji/1f5d1-fe0f.png" alt=""></div><div><div class="t">Deleted by kx_user</div><div class="d">"send me your password" · saved</div></div><span class="r">#general</span></div>
-          <div class="row"><div class="ic"><img src="/assets/emoji/270f-fe0f.png" alt=""></div><div><div class="t">Edited by sam</div><div class="d">Original kept in logs</div></div><span class="r">#chat</span></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/1f6ab.png" alt=""></div><div><div class="t">Insult removed · Darija</div><div class="d">Warning 1 of 3 · evidence saved</div></div><span class="r dark">Warned</span></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/1f9e0.png" alt=""></div><div><div class="t">Evasion caught: "f.u.c.k"</div><div class="d">Dots and spaces don't fool Lona</div></div><span class="r">#chat</span></div>
+          <div class="row"><div class="ic"><img src="/assets/emoji/2696-fe0f.png" alt=""></div><div><div class="t">Dispute opened by sam</div><div class="d">Private case ticket for admins</div></div><span class="r">🎫</span></div>
         </div>
       </div>
     </div>
 
+  </div>
+</section>
+
+<section style="padding:90px 0;border-top:1px solid var(--hair)">
+  <div class="wrap">
+    <div class="stats rv">
+      <div><div class="sv">330,000+</div><div class="sk">word forms Lona understands</div></div>
+      <div><div class="sv">5</div><div class="sk">languages and dialects</div></div>
+      <div><div class="sv">20s</div><div class="sk">raid detection window</div></div>
+      <div><div class="sv">24/7</div><div class="sk">always watching</div></div>
+    </div>
   </div>
 </section>
 
@@ -307,12 +329,27 @@
     <h2 class="serif rv" style="font-size:clamp(48px,7vw,88px);line-height:1">Everything is one slash away.</h2>
     <div class="cmds rv" style="width:100%">
       <div class="card">
-        <div class="row"><div class="ic"><img src="/assets/emoji/1f512.png" alt=""></div><div><div class="cmd">/lockdown</div><div class="d">Lock every channel at once</div></div><span class="r">Peeky</span></div>
-        <div class="row"><div class="ic"><img src="/assets/emoji/1f50d.png" alt=""></div><div><div class="cmd">/whois @user</div><div class="d">Account age and history</div></div><span class="r">Peeky</span></div>
-        <div class="row"><div class="ic"><img src="/assets/emoji/1f4ca.png" alt=""></div><div><div class="cmd">/logs</div><div class="d">Members, messages, images</div></div><span class="r">Peeky</span></div>
-        <div class="row"><div class="ic"><img src="/assets/emoji/2705.png" alt=""></div><div><div class="cmd">/trust @user</div><div class="d">Whitelist someone you know</div></div><span class="r">Peeky</span></div>
+        <div class="row"><div class="ic"><img src="/assets/emoji/1f512.png" alt=""></div><div><div class="cmd">/lockall</div><div class="d">Lock every channel at once</div></div><span class="r">Peeky</span></div>
+        <div class="row"><div class="ic"><img src="/assets/emoji/1f50d.png" alt=""></div><div><div class="cmd">/security</div><div class="d">Live security status of the server</div></div><span class="r">Peeky</span></div>
+        <div class="row"><div class="ic"><img src="/assets/emoji/26a0-fe0f.png" alt=""></div><div><div class="cmd">/warnings @user</div><div class="d">Every warning, with proof</div></div><span class="r">Peeky</span></div>
+        <div class="row"><div class="ic"><img src="/assets/emoji/1f4ca.png" alt=""></div><div><div class="cmd">/ai_guard</div><div class="d">Visual dashboard of what Lona caught</div></div><span class="r">Peeky</span></div>
       </div>
       <div class="input"><span class="cmd" id="typed"></span><span class="caret"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="more" style="padding-top:40px">
+  <div class="wrap center">
+    <div class="eyebrow rv">And it doesn't stop there</div>
+    <h2 class="rv" style="font-family:'Space Grotesk';font-weight:700;letter-spacing:-.045em">One bot. Your whole server.</h2>
+    <div class="more rv">
+      <div><img src="/assets/emoji/1f399-fe0f.png" alt=""><b>Voice verification</b><span>New members are interviewed by your staff in voice.</span></div>
+      <div><img src="/assets/emoji/1f4c8.png" alt=""><b>Levels LV.1 to 100</b><span>Chat and voice XP with automatic roles.</span></div>
+      <div><img src="/assets/emoji/1f4ca.png" alt=""><b>Admin dashboard</b><span>Charts of joins, threats and actions.</span></div>
+      <div><img src="/assets/emoji/1f3b5.png" alt=""><b>Music</b><span>/play in any voice channel.</span></div>
+      <div><img src="/assets/emoji/1f54c.png" alt=""><b>24/7 Quran</b><span>Live reciters, adhkar and prayer times.</span></div>
+      <div><img src="/assets/emoji/1faaa.png" alt=""><b>ID cards</b><span>Type "me" for your server card.</span></div>
     </div>
   </div>
 </section>
@@ -340,7 +377,7 @@
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
   // typing in the command box
-  const words = ['/lockdown', '/whois @x7_free_n1tro', '/logs', '/trust @nora.dev'];
+  const words = ['/lockall', '/security', '/warnings @x7_free_n1tro', '/ai_guard', '/server_harden'];
   const typed = document.getElementById('typed'); let w = 0, c = 0, del = false;
   (function tick(){
     const s = words[w]; typed.textContent = s.slice(0, c);
