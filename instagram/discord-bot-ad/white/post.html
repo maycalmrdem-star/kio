@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discord protection bot ad</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  /* Discord protection bot ad for riyad__31mh. Dark Discord palette + 3D/glass.
+     House rules kept: hook first, a different headline font per slide, blur on every other slide, Apple emoji, no AI images.
+     Bot name is a placeholder: change BOT_NAME at the bottom of this file. */
+  :root{
+    --bg:#0c0d11; --bg2:#15161b; --chat:#313338; --side:#2b2d31; --deep:#1e1f22;
+    --txt:#f2f3f5; --mut:#949ba4; --mut2:#6d717a;
+    --bp:#5865F2; --bp2:#7983f5; --gr:#23a55a; --rd:#f23f43; --yl:#f0b232; --pk:#eb459e; --cy:#00b0f4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{height:1350px;overflow:hidden;background:var(--bg)}
+  .strip{display:flex;width:max-content}
+  .s{position:relative;width:1080px;height:1350px;flex:none;overflow:hidden;background:var(--bg);color:var(--txt);
+     font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
+  img.i{display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.14em}
+
+  /* backgrounds */
+  .grid::before{content:"";position:absolute;inset:0;z-index:0;
+     background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+     background-size:54px 54px;mask-image:radial-gradient(ellipse 80% 70% at 50% 45%,#000 30%,transparent 80%)}
+  .glow{position:absolute;z-index:0;border-radius:50%;filter:blur(110px);opacity:.55}
+  .blur .glass{background:rgba(255,255,255,.065);backdrop-filter:blur(26px) saturate(1.5);border:1px solid rgba(255,255,255,.14);
+     box-shadow:0 40px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12)}
+
+  .col{position:absolute;top:0;left:80px;right:80px;bottom:160px;display:flex;flex-direction:column;align-items:center;z-index:3}
+  .top{padding-top:110px}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bp2);margin-bottom:26px}
+  .eyebrow .n{background:var(--bp);color:#fff;border-radius:99px;padding:5px 14px;letter-spacing:.06em}
+  h1{font-size:90px;line-height:1.03;letter-spacing:-.035em}
+  h2{font-size:78px;line-height:1.05;letter-spacing:-.03em}
+  h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,#8d96ff,#c0c5ff 60%,#fff);-webkit-background-clip:text;color:transparent}
+  .sub{font-size:30px;line-height:1.48;color:var(--mut);max-width:860px;margin-top:22px}
+  .sub b{color:var(--txt);font-weight:600}
+
+  .foot{position:absolute;bottom:64px;left:0;right:0;display:flex;justify-content:center;gap:14px;align-items:center;color:var(--mut2);font-size:20px;z-index:5}
+  .foot .h{font-weight:600;color:var(--txt)}
+  .dots{position:absolute;bottom:118px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+  .dots i{width:7px;height:7px;border-radius:99px;background:#3a3c44;display:block}
+  .dots i.on{background:#fff;width:22px}
+
+  /* fonts per slide */
+  .f-tight h1,.f-tight h2{font-family:"Inter Tight";font-weight:800}
+  .f-serif h1,.f-serif h2{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.02em;font-size:112px;line-height:.98}
+  .f-grotesk h1,.f-grotesk h2{font-family:"Space Grotesk";font-weight:700;letter-spacing:-.045em}
+  .f-mono h1,.f-mono h2{font-family:"JetBrains Mono";font-weight:800;letter-spacing:-.05em;font-size:66px;line-height:1.12}
+  .f-fraunces h1,.f-fraunces h2{font-family:"Fraunces";font-weight:800;letter-spacing:-.03em}
+  .f-manrope h1,.f-manrope h2{font-family:"Manrope";font-weight:800;letter-spacing:-.045em}
+  .f-sora h1,.f-sora h2{font-family:"Sora";font-weight:700;letter-spacing:-.05em}
+  .f-dm h1,.f-dm h2{font-family:"DM Serif Display";font-weight:400;letter-spacing:-.02em;font-size:100px}
+
+  /* ---------- 3D mascot (the owner's logo on an extruded squircle) ---------- */
+  .scene{perspective:1600px}
+  .orb{position:relative;border-radius:31%;
+     background:radial-gradient(120% 120% at 28% 18%,#ffffff 0%,#f4f5fa 34%,#d9dcea 72%,#b9bdd3 100%);
+     box-shadow:
+       0 2px 0 #e3e5ef,0 4px 0 #d8dbe8,0 6px 0 #cdd0df,0 8px 0 #c3c6d7,0 10px 0 #b9bcce,0 12px 0 #aeb2c6,0 14px 0 #a3a7bd,
+       0 16px 0 #989cb3,0 18px 0 #8e92aa,0 20px 0 #8387a0,0 22px 0 #787c96,
+       0 60px 90px rgba(0,0,0,.55),0 30px 140px rgba(88,101,242,.55),
+       inset 0 -18px 40px rgba(90,100,160,.25), inset 0 10px 24px rgba(255,255,255,.9);
+     transform-style:preserve-3d}
+  .orb::after{content:"";position:absolute;left:9%;top:6%;width:52%;height:26%;border-radius:50%;
+     background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);filter:blur(4px)}
+  .orb img{position:absolute;left:19%;top:28%;width:62%}
+  .floor{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(88,101,242,.55),rgba(88,101,242,0) 70%);filter:blur(10px)}
+
+  /* glass pill / chip */
+  .chip{display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:14px 24px 14px 16px;font-size:25px;font-weight:600;white-space:nowrap}
+  .chip img{width:40px;height:40px}
+  .chip.solid{background:#24262c;border:1px solid #34363e}
+
+  /* ---------- Discord UI ---------- */
+  .dc{background:var(--chat);border-radius:22px;text-align:left;font-family:"Inter";overflow:hidden;
+      box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+  .dc .bar{height:58px;display:flex;align-items:center;gap:12px;padding:0 22px;background:#2f3136;border-bottom:1px solid #26282c;font-size:22px;font-weight:700;color:#f2f3f5}
+  .dc .bar .hash{color:#80848e;font-size:30px;font-weight:500}
+  .dc .bar .t{margin-left:auto;color:var(--mut);font-size:17px;font-weight:600}
+  .msg{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:12px 22px}
+  .av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff;flex:none}
+  .av.bot{background:#fff;overflow:hidden;position:relative}
+  .av.bot img{width:68%;margin-top:6%}
+  .nm{font-size:21px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .nm .ts{font-size:15px;color:var(--mut2);font-weight:500}
+  .app{background:var(--bp);color:#fff;font-size:13px;font-weight:800;border-radius:4px;padding:2px 6px;letter-spacing:.02em}
+  .tx{font-size:21px;line-height:1.4;color:#dbdee1;margin-top:3px}
+  .emb{background:var(--side);border-radius:8px;border-left:5px solid var(--bp);padding:16px 20px;margin-top:8px;font-size:19px;color:#dbdee1;line-height:1.45}
+  .emb .et{font-size:20px;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .emb .et img{width:26px;height:26px}
+  .emb .fl{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin-top:8px}
+  .emb .fl b{display:block;font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+  .emb .ok{color:#57f287;font-weight:700}.emb .bad{color:#ff7a7d;font-weight:700}.emb .warn{color:#f6c45a;font-weight:700}
+  .emb.g{border-left-color:var(--gr)}.emb.r{border-left-color:var(--rd)}.emb.y{border-left-color:var(--yl)}
+
+  .tilt-l{transform:rotateX(16deg) rotateY(18deg) rotateZ(-3deg)}
+  .tilt-r{transform:rotateX(16deg) rotateY(-18deg) rotateZ(3deg)}
+
+  /* small tags row */
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px;max-width:900px}
+  .tag{background:#1b1c21;border:1px solid #2c2e35;border-radius:99px;padding:11px 20px;font-size:21px;font-weight:600;color:#d5d7dc}
+  .tag i{font-style:normal;color:var(--bp2);margin-right:6px}
+
+  /* ---------- slide-specific ---------- */
+  /* hook orbit */
+  .ring{position:absolute;border-radius:50%;border:1.5px solid rgba(140,150,255,.28);transform:rotateX(72deg)}
+  .orbit-chip{position:absolute;z-index:4}
+
+  /* spam flood */
+  .flood .msg{padding:8px 22px}
+  .flood .tx{color:#e8e8ea}
+  .flood .ping{background:rgba(250,168,26,.12);border-left:3px solid #f0b232}
+
+  /* shield */
+  .shield{position:relative;width:330px;height:380px;margin:0 auto}
+  .shield .sh{position:absolute;inset:0;clip-path:path('M165 0 L330 58 L330 170 C330 280 255 345 165 380 C75 345 0 280 0 170 L0 58 Z');
+     background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(140,150,255,.25) 40%,rgba(88,101,242,.55) 100%);backdrop-filter:blur(10px)}
+  .shield .sh2{position:absolute;inset:16px;clip-path:path('M149 0 L298 52 L298 154 C298 252 230 311 149 348 C68 311 0 252 0 154 L0 52 Z');
+     background:linear-gradient(160deg,#6f7bff,#3b46c4 70%,#2a318f)}
+  .shield img{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:150px;height:150px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+
+  /* image scan */
+  .att{position:relative;width:440px;height:290px;border-radius:12px;overflow:hidden;margin-top:10px}
+  .att .pic{position:absolute;inset:0}
+  .att .lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;
+     background:rgba(15,16,20,.78);backdrop-filter:blur(8px);border-radius:99px;padding:12px 22px;font-size:21px;font-weight:800;white-space:nowrap}
+  .att .lbl img{width:30px;height:30px}
+  .laser{position:absolute;left:-10px;right:-10px;height:4px;background:linear-gradient(90deg,transparent,#8d96ff,#fff,#8d96ff,transparent);
+     box-shadow:0 0 30px 8px rgba(120,130,255,.75)}
+  .corner{position:absolute;width:36px;height:36px;border:4px solid #8d96ff}
+
+  /* talkers */
+  .bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding:0 6px}
+  .bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#8d96ff,#4651d6);display:block}
+  .bars i.hot{background:linear-gradient(180deg,#ff8fb1,#eb459e)}
+  .who{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:9px 0;font-size:20px}
+  .who .av{width:40px;height:40px;font-size:17px}
+  .who .c{font-weight:800;font-variant-numeric:tabular-nums}
+  .meter{height:8px;border-radius:9px;background:#1e1f22;margin-top:6px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--bp);border-radius:9px}
+  .live{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#ff7a7d;letter-spacing:.08em}
+  .live::before{content:"";width:10px;height:10px;border-radius:50%;background:#f23f43;box-shadow:0 0 12px #f23f43}
+
+  /* exploded layers (Figma-like) */
+  .stack{position:relative;width:560px;height:560px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-42deg)}
+  .layer{position:absolute;inset:0;border-radius:40px;border:1.5px solid rgba(255,255,255,.22);
+     background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:0 30px 60px rgba(0,0,0,.35);
+     display:flex;align-items:flex-start;justify-content:flex-start;padding:30px}
+  .layer .lt{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;color:#fff;background:rgba(0,0,0,.35);border-radius:16px;padding:10px 16px}
+  .layer .lt img{width:38px;height:38px}
+  .layer .mini{position:absolute;left:30px;right:30px;bottom:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .layer .mini i{display:block;height:70px;border-radius:14px;background:rgba(255,255,255,.12)}
+  .lbl3{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;color:#d5d7dc}
+  .lbl3::before{content:"";width:70px;height:1.5px;background:rgba(255,255,255,.35)}
+  .lbl3 b{color:#fff}
+
+  /* slash commands */
+  .cmds{width:860px;text-align:left}
+  .cmd{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:center;padding:16px 22px;border-radius:12px}
+  .cmd.on{background:#3f4248}
+  .cmd .ic{width:60px;height:60px;border-radius:16px;background:#232428;display:flex;align-items:center;justify-content:center}
+  .cmd .ic img{width:36px;height:36px}
+  .cmd .k{font-family:"JetBrains Mono";font-size:27px;font-weight:800;color:#fff}
+  .cmd .d{font-size:19px;color:var(--mut);margin-top:2px}
+  .cmd .who2{font-size:16px;color:var(--mut2);font-weight:700}
+  .input{margin-top:14px;background:#383a40;border-radius:14px;padding:22px 24px;font-size:24px;color:#dbdee1;display:flex;align-items:center;gap:14px}
+  .input .plus{width:34px;height:34px;border-radius:50%;background:#b5bac1;color:#383a40;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .caret{display:inline-block;width:2px;height:28px;background:#fff;margin-left:2px;vertical-align:middle}
+
+  /* CTA */
+  .btn{display:inline-flex;align-items:center;gap:16px;background:var(--bp);color:#fff;border-radius:22px;padding:28px 46px;font-size:36px;font-weight:800;
+     box-shadow:0 10px 0 #3c45b5,0 30px 70px rgba(88,101,242,.6)}
+  .btn img{width:44px;height:44px}
+</style>
+
+<style>
+  /* ===== Apple "Keynote white" theme override ===== */
+  body,.s{background:#fff}
+  .s{color:#1d1d1f}
+  .grid::before{background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px)}
+  .glow{opacity:.16!important;filter:blur(120px)}
+  h1 em,h2 em{background:linear-gradient(90deg,#4752e0,#7b5cf0 60%,#b04ee0);-webkit-background-clip:text;color:transparent}
+  .eyebrow{color:#5865F2}
+  .sub{color:#6e6e73}.sub b{color:#1d1d1f}
+  .foot{color:#86868b}.foot .h{color:#1d1d1f}
+  .dots i{background:#d2d2d7}.dots i.on{background:#1d1d1f}
+  .blur .glass{background:rgba(255,255,255,.66);backdrop-filter:blur(26px) saturate(1.4);border:1px solid rgba(255,255,255,.95);
+     box-shadow:0 30px 60px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04)}
+  .orb{box-shadow:
+       0 2px 0 #eceef4,0 4px 0 #e4e6ee,0 6px 0 #dcdfe8,0 8px 0 #d4d7e2,0 10px 0 #cdd0dc,0 12px 0 #c6c9d6,0 14px 0 #bfc2d0,
+       0 16px 0 #b8bbca,0 18px 0 #b1b4c4,0 20px 0 #aaadbe,0 22px 0 #a3a6b8,
+       0 60px 90px rgba(0,0,0,.18),0 30px 120px rgba(88,101,242,.22),
+       inset 0 -18px 40px rgba(90,100,160,.18), inset 0 10px 24px rgba(255,255,255,.9)}
+  .floor{background:radial-gradient(ellipse,rgba(0,0,0,.18),rgba(0,0,0,0) 70%)}
+  .ring{border-color:rgba(88,101,242,.22)}
+  .dc{box-shadow:0 40px 80px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)}
+  .dc{color:#f2f3f5}
+  .meter{background:#e8e8ed}
+  .who{color:#1d1d1f}
+  .layer{border:1.5px solid rgba(255,255,255,.9);box-shadow:0 30px 60px rgba(0,0,0,.10),0 0 0 1px rgba(0,0,0,.05)}
+  .layer .lt{background:#fff;color:#1d1d1f;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+  .layer .mini i{background:rgba(255,255,255,.6)}
+  .cmd .k{color:#1d1d1f}.cmd.on{background:rgba(0,0,0,.06)}.cmd .ic{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+  .cmd .who2{color:#86868b}
+  .input{background:#f5f5f7;color:#1d1d1f;box-shadow:inset 0 0 0 1px #e5e5ea}
+  .input .plus{background:#86868b;color:#fff}.caret{background:#1d1d1f}
+  .btn{box-shadow:0 10px 0 #3c45b5,0 30px 60px rgba(88,101,242,.35)}
+  .shield{filter:drop-shadow(0 30px 40px rgba(60,70,180,.25))}
+</style>
+</head>
+<body>
+<div class="strip">
+
+<!-- ================= HOOK 1 (blur) ================= -->
+<section class="s blur f-tight grid" data-out="hooks/hook-1">
+  <div class="glow" style="width:700px;height:700px;background:#5865F2;left:190px;top:640px"></div>
+  <div class="glow" style="width:420px;height:420px;background:#eb459e;left:-120px;top:120px;opacity:.28"></div>
+  <div class="col top">
+    <div class="eyebrow"><span class="n">NEW</span> Discord protection bot</div>
+    <h1>Most server owners make one mistake:<br><em>they trust every new member.</em></h1>
+  </div>
+  <div class="scene" style="position:absolute;left:0;right:0;top:640px;height:560px;z-index:3">
+    <div class="ring" style="width:880px;height:880px;left:100px;top:-150px"></div>
+    <div class="ring" style="width:640px;height:640px;left:220px;top:-30px;border-color:rgba(235,69,158,.25)"></div>
+    <div class="floor" style="width:420px;height:80px;top:430px"></div>
+    <div class="orb" style="width:300px;height:300px;position:absolute;left:390px;top:80px;transform:rotateX(10deg) rotateY(-14deg) rotate(-4deg)"><img src="../img/face-dark.png"></div>
+    <div class="orbit-chip" style="left:90px;top:40px"><span class="chip glass"><img src="../emoji/1f465.png">Members</span></div>
+    <div class="orbit-chip" style="right:90px;top:10px"><span class="chip glass"><img src="../emoji/1f6e1-fe0f.png">Raids</span></div>
+    <div class="orbit-chip" style="left:60px;top:300px"><span class="chip glass"><img src="../emoji/1f4f8.png">Images</span></div>
+    <div class="orbit-chip" style="right:60px;top:290px"><span class="chip glass"><img src="../emoji/1f4ac.png">Messages</span></div>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= HOOK 2 (blur) ================= -->
+<section class="s blur f-tight grid" data-out="hooks/hook-2">
+  <div class="glow" style="width:760px;height:760px;background:#5865F2;left:160px;top:560px"></div>
+  <div class="col top">
+    <div class="eyebrow"><span class="n">NEW</span> Discord protection bot</div>
+    <h1>Your Discord server<br>just got <em>eyes.</em></h1>
+    <div class="sub">It sees who joins, who talks, what gets posted — and stops raids before you wake up.</div>
+  </div>
+  <div class="scene" style="position:absolute;left:0;right:0;top:700px;height:520px;z-index:3">
+    <div class="floor" style="width:480px;height:90px;top:420px"></div>
+    <div class="orb" style="width:340px;height:340px;position:absolute;left:370px;top:40px;transform:rotateX(8deg) rotateY(12deg) rotate(3deg)"><img src="../img/face-dark.png"></div>
+    <div class="orbit-chip" style="left:110px;top:90px"><span class="chip glass"><img src="../emoji/1f440.png">Watching 24/7</span></div>
+    <div class="orbit-chip" style="right:100px;top:300px"><span class="chip glass"><img src="../emoji/1f6a8.png">Raid stopped</span></div>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= HOOK 3 (blur) ================= -->
+<section class="s blur f-tight grid" data-out="hooks/hook-3">
+  <div class="glow" style="width:700px;height:700px;background:#f23f43;left:190px;top:620px;opacity:.35"></div>
+  <div class="glow" style="width:600px;height:600px;background:#5865F2;left:-100px;top:-100px;opacity:.35"></div>
+  <div class="col top">
+    <div class="eyebrow"><span class="n">NEW</span> Discord protection bot</div>
+    <h1>One raid can wipe your server<br><em>in 40 seconds.</em></h1>
+    <div class="sub">Unless something is watching.</div>
+  </div>
+  <div class="scene" style="position:absolute;left:0;right:0;top:720px;height:500px;z-index:3">
+    <div class="floor" style="width:420px;height:80px;top:400px"></div>
+    <div class="orb" style="width:300px;height:300px;position:absolute;left:390px;top:60px;transform:rotateX(10deg) rotateY(-10deg)"><img src="../img/face-dark.png"></div>
+    <div class="orbit-chip" style="left:100px;top:40px"><span class="chip glass"><img src="../emoji/1f6a8.png">48 joins / 10s</span></div>
+    <div class="orbit-chip" style="right:90px;top:260px"><span class="chip glass"><img src="../emoji/1f512.png">Locked down</span></div>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= 2 · PROBLEM (no blur) ================= -->
+<section class="s f-serif grid" data-out="slides/slide-2">
+  <div class="col top">
+    <div class="eyebrow" style="color:#d93f43"><img class="i" src="../emoji/1f6a8.png" style="width:30px;height:30px"> The problem</div>
+    <h2>One raid. 300 accounts.<br>40 seconds.</h2>
+    <div class="sub">By the time you open Discord, <b>the damage is done.</b></div>
+  </div>
+  <div class="scene" style="position:absolute;left:150px;right:150px;top:690px;z-index:3">
+    <div class="dc flood tilt-r" style="transform-origin:50% 0">
+      <div class="bar"><span class="hash">#</span>general<span class="t">1,284 members online</span></div>
+      <div class="msg ping"><div class="av" style="background:#ed4245">X</div><div><div class="nm" style="color:#ff7a7d">x7_free_n1tro <span class="ts">Today at 03:12</span></div><div class="tx">@everyone FREE NITRO 👉 disc0rd-gift.ru</div></div></div>
+      <div class="msg ping"><div class="av" style="background:#faa61a">K</div><div><div class="nm" style="color:#f6c45a">kx_raid_91 <span class="ts">Today at 03:12</span></div><div class="tx">@everyone @everyone @everyone</div></div></div>
+      <div class="msg ping"><div class="av" style="background:#ed4245">Z</div><div><div class="nm" style="color:#ff7a7d">zz8271 <span class="ts">Today at 03:12</span></div><div class="tx">join now discord.gg/xxxx 🔥🔥🔥</div></div></div>
+      <div class="msg ping"><div class="av" style="background:#9b59b6">B</div><div><div class="nm" style="color:#c39bd3">b0t_4412 <span class="ts">Today at 03:12</span></div><div class="tx">@everyone FREE NITRO 👉 disc0rd-gift.ru</div></div></div>
+      <div class="msg" style="opacity:.55"><div class="av" style="background:#ed4245">Q</div><div><div class="nm" style="color:#ff7a7d">qq_9921 <span class="ts">Today at 03:12</span></div><div class="tx">@everyone …</div></div></div>
+    </div>
+  </div>
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= 3 · MEET (blur) ================= -->
+<section class="s blur f-grotesk grid" data-out="slides/slide-3">
+  <div class="glow" style="width:760px;height:760px;background:#5865F2;left:160px;top:220px"></div>
+  <div class="glow" style="width:380px;height:380px;background:#00b0f4;left:720px;top:820px;opacity:.3"></div>
+  <div class="scene" style="position:absolute;left:0;right:0;top:150px;height:520px;z-index:3">
+    <div class="floor" style="width:520px;height:100px;top:450px"></div>
+    <div class="orb" style="width:380px;height:380px;position:absolute;left:350px;top:40px;transform:rotateX(12deg) rotateY(-16deg) rotate(-5deg)"><img src="../img/face-dark.png"></div>
+  </div>
+  <div class="col" style="top:700px;bottom:170px">
+    <h1>Meet <em class="bn">Peeky</em>.</h1>
+    <div class="sub">The protection bot that watches your whole server — <b>so you don't have to.</b></div>
+    <div style="display:flex;gap:14px;margin-top:36px">
+      <span class="chip glass"><img src="../emoji/1f440.png">24/7</span>
+      <span class="chip glass"><img src="../emoji/26a1.png">Real-time</span>
+      <span class="chip glass"><img src="../emoji/1f4ca.png">Full logs</span>
+    </div>
+  </div>
+  <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= 4 · MEMBERS (no blur) ================= -->
+<section class="s f-mono grid" data-out="slides/slide-4">
+  <div class="col top">
+    <div class="eyebrow"><span class="n">01</span> Member tracking</div>
+    <h2>It knows who walks in.</h2>
+    <div class="sub">Every join, leave and fake account —<br><b>logged in real time.</b></div>
+  </div>
+  <div class="scene" style="position:absolute;left:120px;right:120px;top:560px;z-index:3">
+    <div class="dc tilt-l" style="transform-origin:50% 0">
+      <div class="bar"><span class="hash">#</span>member-logs<span class="t">mod only</span></div>
+      <div class="msg"><div class="av bot"><img src="../img/face-dark.png"></div><div>
+        <div class="nm"><span class="bn">Peeky</span> <span class="app">APP</span> <span class="ts">Today at 14:02</span></div>
+        <div class="emb g"><div class="et"><img src="../emoji/1f44b.png">Member joined — nora.dev</div>
+          <div class="fl"><div><b>Account age</b><span class="ok">3 years ✓</span></div><div><b>Risk</b><span class="ok">Low</span></div></div></div>
+        <div class="emb y"><div class="et"><img src="../emoji/26a0-fe0f.png">Suspicious join — x7_free_n1tro</div>
+          <div class="fl"><div><b>Account age</b><span class="warn">2 hours</span></div><div><b>Action</b><span class="bad">Quarantined</span></div></div></div>
+        <div class="emb r"><div class="et"><img src="../emoji/1f6ab.png">Alt account blocked — n0ra_dev2</div>
+          <div class="fl"><div><b>Matches</b><span class="warn">banned user</span></div><div><b>Action</b><span class="bad">Kicked</span></div></div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= 5 · PROTECTION (blur) ================= -->
+<section class="s blur f-fraunces grid" data-out="slides/slide-5">
+  <div class="glow" style="width:640px;height:640px;background:#5865F2;left:220px;top:420px"></div>
+  <div class="glow" style="width:420px;height:420px;background:#f23f43;left:-80px;top:900px;opacity:.3"></div>
+  <div class="col top">
+    <div class="eyebrow"><span class="n">02</span> Protection tracking</div>
+    <h2>Raids and nukes,<br><em>stopped cold.</em></h2>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:520px;z-index:3">
+    <div class="shield" style="transform:perspective(1200px) rotateY(-18deg) rotateX(6deg)"><div class="sh"></div><div class="sh2"></div><img src="../emoji/1f6e1-fe0f.png"></div>
+  </div>
+  <div style="position:absolute;left:70px;right:70px;top:930px;display:grid;grid-template-columns:1fr 1fr;gap:20px;z-index:4;text-align:left">
+    <div class="glass" style="border-radius:26px;padding:24px 26px">
+      <div style="display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800"><img class="i" src="../emoji/1f6a8.png" style="width:32px;height:32px">Raid detected</div>
+      <div style="font-size:20px;color:#6e6e73;margin-top:8px;line-height:1.45">48 joins in 10 seconds<br><b style="color:#1f9d55">→ Server locked down</b></div>
+    </div>
+    <div class="glass" style="border-radius:26px;padding:24px 26px">
+      <div style="display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800"><img class="i" src="../emoji/1f6a7.png" style="width:32px;height:32px">Nuke attempt</div>
+      <div style="font-size:20px;color:#6e6e73;margin-top:8px;line-height:1.45">6 channels deleted in 5s<br><b style="color:#1f9d55">→ Permissions removed</b></div>
+    </div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= 6 · IMAGES (no blur) ================= -->
+<section class="s f-manrope grid" data-out="slides/slide-6">
+  <div class="col top">
+    <div class="eyebrow"><span class="n">03</span> Image tracking</div>
+    <h2>Every image gets<br>scanned first.</h2>
+    <div class="sub">NSFW, gore and scam QR codes —<br><b>gone before anyone sees them.</b></div>
+  </div>
+  <div class="scene" style="position:absolute;left:120px;right:120px;top:700px;z-index:3">
+    <div class="dc tilt-r" style="transform-origin:50% 0">
+      <div class="bar"><span class="hash">#</span>memes<span class="t">image scan: on</span></div>
+      <div class="msg"><div class="av" style="background:#3ba55c">M</div><div>
+        <div class="nm" style="color:#7ee0a0">mika <span class="ts">Today at 18:40</span></div>
+        <div style="display:flex;gap:14px">
+          <div class="att" style="width:300px;height:230px">
+            <div class="pic" style="background:radial-gradient(circle at 30% 30%,#ff9a8b,#ff6a88 40%,#7a2a8a);filter:blur(16px);transform:scale(1.2)"></div>
+            <div class="lbl"><img src="../emoji/1f6ab.png">Blocked · NSFW</div>
+          </div>
+          <div class="att" style="width:300px;height:230px">
+            <div class="pic" style="background:linear-gradient(160deg,#89f7fe,#66a6ff 50%,#4651d6)"></div>
+            <div class="laser" style="top:58%"></div>
+            <div class="corner" style="left:14px;top:14px;border-right:0;border-bottom:0"></div>
+            <div class="corner" style="right:14px;top:14px;border-left:0;border-bottom:0"></div>
+            <div class="corner" style="left:14px;bottom:14px;border-right:0;border-top:0"></div>
+            <div class="corner" style="right:14px;bottom:14px;border-left:0;border-top:0"></div>
+            <div class="lbl" style="top:30%"><img src="../emoji/1f50d.png">Scanning…</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="msg"><div class="av bot"><img src="../img/face-dark.png"></div><div>
+        <div class="nm"><span class="bn">Peeky</span> <span class="app">APP</span> <span class="ts">Today at 18:40</span></div>
+        <div class="tx">Removed 1 image from <b style="color:#fff">mika</b> · reason: NSFW · logged to #image-logs</div>
+      </div></div>
+    </div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= 7 · MESSAGES (blur) ================= -->
+<section class="s blur f-sora grid" data-out="slides/slide-7">
+  <div class="glow" style="width:700px;height:700px;background:#5865F2;left:-80px;top:560px;opacity:.45"></div>
+  <div class="glow" style="width:520px;height:520px;background:#eb459e;left:640px;top:720px;opacity:.3"></div>
+  <div class="col top">
+    <div class="eyebrow"><span class="n">04</span> Message tracking</div>
+    <h2>It sees who's talking.<br><em>And what they deleted.</em></h2>
+  </div>
+  <div style="position:absolute;left:70px;right:70px;top:560px;display:grid;grid-template-columns:1.05fr 1fr;gap:22px;z-index:4;text-align:left">
+    <div class="glass" style="border-radius:28px;padding:26px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><b style="font-size:22px">Activity · today</b><span class="live">LIVE</span></div>
+      <div class="bars">
+        <i style="height:22%"></i><i style="height:30%"></i><i style="height:26%"></i><i style="height:44%"></i><i style="height:58%"></i>
+        <i style="height:50%"></i><i style="height:72%"></i><i class="hot" style="height:100%"></i><i style="height:80%"></i><i style="height:64%"></i>
+      </div>
+      <div style="margin-top:22px;font-size:16px;font-weight:800;color:var(--mut);letter-spacing:.06em">TOP TALKERS</div>
+      <div class="who"><div class="av" style="background:#eb459e">L</div><div>lina<div class="meter"><i style="width:92%;background:#eb459e"></i></div></div><span class="c">412</span></div>
+      <div class="who"><div class="av" style="background:#5865F2">A</div><div>amine<div class="meter"><i style="width:70%"></i></div></div><span class="c">318</span></div>
+      <div class="who"><div class="av" style="background:#3ba55c">M</div><div>mika<div class="meter"><i style="width:48%;background:#3ba55c"></i></div></div><span class="c">207</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="glass" style="border-radius:24px;padding:22px 24px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800"><img class="i" src="../emoji/270f-fe0f.png" style="width:28px;height:28px">Message edited</div>
+        <div style="font-size:18px;color:#d93f43;margin-top:10px;text-decoration:line-through">"meet me at the park"</div>
+        <div style="font-size:18px;color:#1f9d55;margin-top:4px">"nvm lol"</div>
+      </div>
+      <div class="glass" style="border-radius:24px;padding:22px 24px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800"><img class="i" src="../emoji/1f5d1-fe0f.png" style="width:28px;height:28px">Message deleted</div>
+        <div style="font-size:18px;color:#6e6e73;margin-top:10px;line-height:1.45">by <b style="color:#1d1d1f">kx_user</b> in #general<br>"send me your password"</div>
+        <div style="font-size:16px;color:#1f9d55;margin-top:8px;font-weight:700">✓ saved to #message-logs</div>
+      </div>
+      <div class="glass" style="border-radius:24px;padding:22px 24px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800"><img class="i" src="../emoji/1f525.png" style="width:28px;height:28px">Spam blocked</div>
+        <div style="font-size:18px;color:#6e6e73;margin-top:8px">14 messages in 3s → muted</div>
+      </div>
+    </div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= 8 · LAYERS (no blur) ================= -->
+<section class="s f-dm grid" data-out="slides/slide-8">
+  <div class="glow" style="width:620px;height:620px;background:#5865F2;left:230px;top:620px;opacity:.35"></div>
+  <div class="col top">
+    <div class="eyebrow">How it works</div>
+    <h2>Four layers.<br>Zero blind spots.</h2>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:600px;height:640px;perspective:2200px;display:flex;justify-content:center;z-index:3">
+    <div class="stack" style="margin-top:20px">
+      <div class="layer" style="transform:translateZ(0);background:linear-gradient(135deg,rgba(235,69,158,.30),rgba(235,69,158,.06))"><div class="lt"><img src="../emoji/1f4ac.png">Messages</div><div class="mini"><i></i><i></i><i></i><i></i></div></div>
+      <div class="layer" style="transform:translateZ(110px);background:linear-gradient(135deg,rgba(0,176,244,.30),rgba(0,176,244,.06))"><div class="lt"><img src="../emoji/1f4f8.png">Images</div><div class="mini"><i></i><i></i><i></i><i></i></div></div>
+      <div class="layer" style="transform:translateZ(220px);background:linear-gradient(135deg,rgba(35,165,90,.32),rgba(35,165,90,.06))"><div class="lt"><img src="../emoji/1f465.png">Members</div><div class="mini"><i></i><i></i><i></i><i></i></div></div>
+      <div class="layer" style="transform:translateZ(330px);background:linear-gradient(135deg,rgba(88,101,242,.55),rgba(88,101,242,.12));border-color:rgba(160,170,255,.6)"><div class="lt"><img src="../emoji/1f6e1-fe0f.png">Protection</div><div class="mini"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= 9 · COMMANDS (blur) ================= -->
+<section class="s blur f-serif grid" data-out="slides/slide-9">
+  <div class="glow" style="width:700px;height:700px;background:#5865F2;left:190px;top:500px;opacity:.45"></div>
+  <div class="col top">
+    <div class="eyebrow">Full control</div>
+    <h2>Everything is<br>one slash away.</h2>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;top:600px;z-index:4">
+    <div class="glass cmds" style="border-radius:26px;padding:16px">
+      <div style="font-size:15px;font-weight:800;color:var(--mut);letter-spacing:.08em;padding:8px 22px 10px">COMMANDS MATCHING /</div>
+      <div class="cmd on"><div class="ic"><img src="../emoji/1f512.png"></div><div><div class="k">/lockdown</div><div class="d">Lock every channel in one second</div></div><span class="who2 bn">Peeky</span></div>
+      <div class="cmd"><div class="ic"><img src="../emoji/1f50d.png"></div><div><div class="k">/whois @user</div><div class="d">Account age, risk score, history</div></div><span class="who2 bn">Peeky</span></div>
+      <div class="cmd"><div class="ic"><img src="../emoji/1f4ca.png"></div><div><div class="k">/logs</div><div class="d">Joins, messages, images, actions</div></div><span class="who2 bn">Peeky</span></div>
+      <div class="cmd"><div class="ic"><img src="../emoji/2705.png"></div><div><div class="k">/trust @user</div><div class="d">Whitelist someone you know</div></div><span class="who2 bn">Peeky</span></div>
+    </div>
+    <div class="input"><span class="plus">+</span><span style="color:#1d1d1f;font-family:'JetBrains Mono';font-weight:700">/lock</span><span class="caret"></span></div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Swipe →</span></div>
+</section>
+
+<!-- ================= 10 · CTA (no blur) ================= -->
+<section class="s f-tight grid" data-out="slides/slide-10">
+  <div class="glow" style="width:760px;height:760px;background:#5865F2;left:160px;top:120px;opacity:.5"></div>
+  <div class="scene" style="position:absolute;left:0;right:0;top:140px;height:500px;z-index:3">
+    <div class="floor" style="width:480px;height:90px;top:430px"></div>
+    <div class="orb" style="width:340px;height:340px;position:absolute;left:370px;top:50px;transform:rotateX(10deg) rotateY(14deg) rotate(4deg)"><img src="../img/face-dark.png"></div>
+  </div>
+  <div class="col" style="top:690px;bottom:170px">
+    <h1>Add <em class="bn">Peeky</em><br>to your server.</h1>
+    <div class="sub">Sleep. It's watching.</div>
+    <div style="margin-top:44px"><span class="btn"><img src="../emoji/1f916.png">Add to Discord</span></div>
+    <div style="margin-top:30px;font-size:22px;color:var(--mut);font-weight:600">Link in bio · Save this for your server</div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+  <div class="foot"><span class="h">riyad__31mh</span><span>·</span><span>Follow for the launch</span></div>
+</section>
+
+</div>
+<script>
+  // ---- Bot name placeholder: change it here and re-render ----
+  const BOT_NAME = 'Peeky';
+  document.querySelectorAll('.bn').forEach(e => e.textContent = BOT_NAME);
+</script>
+</body>
+</html>
